@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EMR Garage - Premium oto aksesuarları ile aracınızı sıradanlıktan çıkarın. Kaliteli malzeme, özel tasarım, performans ve sokak kültürü.">
+    <meta name="keywords" content="oto aksesuar, emr garage, tuning, modifiye, paspas seti, logo sticker, direksiyon kılıfı, performans">
+    <title>EMR GARAJ | Premium Oto Aksesuarları</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;0,900;1,900&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0b0b0b',
+                        card: '#1a1a1a',
+                        neon: '#ff2e2e',
+                        neonHover: '#ff0000',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(11, 11, 11, 0.4), rgba(11, 11, 11, 1)), url('https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=2069&auto=format&fit=crop')",
+                        'cta-pattern': "linear-gradient(to right, rgba(11, 11, 11, 0.9), rgba(255, 46, 46, 0.2)), url('https://images.unsplash.com/photo-1542282088-fe8426682b8f?q=80&w=2000&auto=format&fit=crop')"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 46, 46, 0.7);
+        }
+        
+        .glow-border {
+            border: 1px solid #ff2e2e;
+            box-shadow: 0 0 10px rgba(255, 46, 46, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        @media (min-width: 768px) {
+            .glow-border:hover {
+                box-shadow: 0 0 20px rgba(255, 46, 46, 0.8);
+                transform: translateY(-5px);
+            }
+        }
+
+        .btn-neon {
+            background-color: #ff2e2e;
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 46, 46, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #lightbox-overlay {
+            display: none;
+            backdrop-filter: blur(8px);
+        }
+        #lightbox-overlay.active {
+            display: flex;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .secure-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+
+        /* Review Stars Color */
+        .star-active { color: #ffcc00; }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon selection:text-white">
+
+    <!-- WhatsApp Butonu -->
+    <a href="https://wa.me/905301362703" target="_blank" class="whatsapp-float">
+        <i class="ph-fill ph-whatsapp-logo"></i>
+    </a>
+
+    <!-- Navigasyon -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-3 md:py-4 bg-dark/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-xl md:text-2xl font-black tracking-tighter uppercase italic flex items-center gap-2">
+                    <span class="text-neon glow-text">EMR</span> GARAJ
+                </a>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#urunler" class="text-sm font-semibold hover:text-neon transition-colors">Ürünler</a>
+                    <a href="#yorumlar" class="text-sm font-semibold hover:text-neon transition-colors">Müşteri Yorumları</a>
+                    <a href="#galeri" class="text-sm font-semibold hover:text-neon transition-colors">Galeri</a>
+                    <a href="https://www.shopier.com/_emrgarage" target="_blank" class="btn-neon px-6 py-2 rounded-md font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                        <i class="ph-fill ph-shield-check"></i> 3D Güvenli Ödeme
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-3xl p-1 focus:outline-none">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Menü -->
+        <div id="mobile-menu" class="hidden md:hidden fixed inset-x-0 top-[60px] bg-dark border-b border-white/10 flex flex-col items-center py-6 shadow-2xl transition-all">
+            <a href="#urunler" class="mobile-link text-xl font-bold uppercase tracking-widest w-full text-center py-2">Ürünler</a>
+            <a href="#yorumlar" class="mobile-link text-xl font-bold uppercase tracking-widest w-full text-center py-2">Yorumlar</a>
+            <a href="#galeri" class="mobile-link text-xl font-bold uppercase tracking-widest w-full text-center py-2">Galeri</a>
+            <a href="https://www.shopier.com/_emrgarage" target="_blank" class="w-[80%] btn-neon py-4 rounded font-black text-center uppercase tracking-widest flex items-center justify-center gap-2">
+                <i class="ph-fill ph-lock-key"></i> 3D Güvenli Mağaza
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="hero" class="relative h-[100svh] flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat overflow-hidden">
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight mb-4 reveal">
+                Aracını <span class="text-neon glow-text block mt-1 md:mt-2">Sıradanlıktan Çıkar</span>
+            </h1>
+            <p class="text-base sm:text-lg md:text-2xl text-gray-300 mb-8 md:mb-10 font-medium max-w-2xl mx-auto reveal">
+                Premium oto aksesuarları ile tarzını yansıt. Shopier güvencesiyle 3D Secure ödeme.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal">
+                <a href="https://www.shopier.com/_emrgarage" target="_blank" class="btn-neon w-full sm:w-auto px-8 py-4 rounded font-bold text-lg uppercase flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-shopping-cart text-xl"></i>
+                    Güvenle Satın Al
+                </a>
+                <div class="flex items-center gap-2 text-xs text-gray-400 uppercase tracking-widest mt-2 sm:mt-0">
+                    <i class="ph-fill ph-shield-check text-green-500 text-lg"></i> 3D Secure Aktif
+                </div>
+            </div>
+            
+            <!-- Hızlı İstatistikler -->
+            <div class="mt-12 flex flex-wrap justify-center gap-6 md:gap-12 reveal" style="transition-delay: 200ms;">
+                <div class="text-center">
+                    <span class="block text-2xl font-black text-neon">5000+</span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400">Mutlu Müşteri</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-2xl font-black text-neon">Aynı Gün</span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400">Hızlı Kargo</span>
+                </div>
+                <div class="text-center">
+                    <span class="block text-2xl font-black text-neon">%100</span>
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400">Orijinal Ürün</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ürünler Bölümü -->
+    <section id="urunler" class="py-16 md:py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 md:mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-black uppercase mb-2">Sizin İçin <span class="text-neon">Seçtiklerimiz</span></h2>
+                <div class="h-1 w-20 bg-neon mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-500 text-[10px] md:text-xs uppercase tracking-[0.3em]">En Çok Tercih Edilen Ürünler — Stoklar Sınırlı</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
+                
+                <!-- Ürün 1 -->
+                <div class="bg-card rounded-2xl overflow-hidden group border border-white/5 md:glow-border reveal">
+                    <div class="relative h-72 sm:h-96 overflow-hidden">
+                        <img src="https://i.hizliresim.com/etpj9bc.jpeg" alt="[Döşeme Temizleyici]" class="product-img transform group-hover:scale-110 transition-transform duration-700">
+                        <span class="absolute top-4 left-4 secure-badge text-[10px] font-bold px-3 py-1 rounded-full border border-white/20 backdrop-blur-md uppercase">3D Secure Aktif</span>
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-sm p-2 rounded text-[10px] font-bold text-center text-yellow-500 uppercase">🔥 Son 8 Adet Kaldı</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-1 mb-2">
+                            <i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i>
+                            <span class="text-[10px] text-gray-500 ml-2">(124 Yorum)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 uppercase italic">Profesyonel Temizlik</h3>
+                        <p class="text-sm text-gray-400 mb-6">Ebrayn güçlü formülü ile araç içindeki en zorlu lekeleri anında yok edin.</p>
+                        <a href="https://www.shopier.com/_emrgarage" target="_blank" class="btn-neon w-full py-4 rounded-xl font-black uppercase text-sm flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shield-check"></i> 3D Güvenli Öde
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ürün 2 -->
+                <div class="bg-card rounded-2xl overflow-hidden group border border-white/5 md:glow-border reveal" style="transition-delay: 100ms;">
+                    <div class="relative h-72 sm:h-96 overflow-hidden">
+                        <img src="https://i.hizliresim.com/3ncn84v.jpeg" alt="[Araç Kokusu]" class="product-img transform group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-neon text-white text-[10px] font-black px-3 py-1 rounded uppercase italic shadow-lg">En Çok Satan</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-1 mb-2">
+                            <i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i>
+                            <span class="text-[10px] text-gray-500 ml-2">(218 Yorum)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 uppercase italic">Kensa Lüks Esans</h3>
+                        <p class="text-sm text-gray-400 mb-6">Aracınıza lüks ve ferahlık katan, uzun süre kalıcı özel tasarım araç kokuları.</p>
+                        <a href="https://www.shopier.com/_emrgarage" target="_blank" class="btn-neon w-full py-4 rounded-xl font-black uppercase text-sm flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shield-check"></i> 3D Güvenli Öde
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ürün 3 -->
+                <div class="bg-card rounded-2xl overflow-hidden group border border-white/5 md:glow-border reveal" style="transition-delay: 200ms;">
+                    <div class="relative h-72 sm:h-96 overflow-hidden">
+                        <img src="https://i.hizliresim.com/3ncn84v.jpeg" alt="[Direksiyon Anahtarlık]" class="product-img transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-1 mb-2">
+                            <i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i>
+                            <span class="text-[10px] text-gray-500 ml-2">(89 Yorum)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 uppercase italic">Direksiyon Serisi</h3>
+                        <p class="text-sm text-gray-400 mb-6">Spor direksiyon tasarımlı, premium metal alaşım şık anahtarlık koleksiyonu.</p>
+                        <a href="https://www.shopier.com/_emrgarage" target="_blank" class="btn-neon w-full py-4 rounded-xl font-black uppercase text-sm flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shield-check"></i> 3D Güvenli Öde
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ürün 4 -->
+                <div class="bg-card rounded-2xl overflow-hidden group border border-white/5 md:glow-border reveal">
+                    <div class="relative h-72 sm:h-96 overflow-hidden">
+                        <img src="https://i.hizliresim.com/7p7fm3m.jpeg" alt="[Jant Anahtarlık]" class="product-img transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-1 mb-2">
+                            <i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i>
+                            <span class="text-[10px] text-gray-500 ml-2">(62 Yorum)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 uppercase italic">Jant Anahtarlık</h3>
+                        <p class="text-sm text-gray-400 mb-6">Efsane jant modellerinin detaylı minyatür metal tasarımları yanınızda.</p>
+                        <a href="https://www.shopier.com/_emrgarage" target="_blank" class="btn-neon w-full py-4 rounded-xl font-black uppercase text-sm flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shield-check"></i> 3D Güvenli Öde
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ürün 5 -->
+                <div class="bg-card rounded-2xl overflow-hidden group border border-white/5 md:glow-border reveal" style="transition-delay: 100ms;">
+                    <div class="relative h-72 sm:h-96 overflow-hidden">
+                        <img src="https://i.hizliresim.com/dgmt2ey.jpeg" alt="[Jant Kapak Logoları]" class="product-img transform group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-sm p-2 rounded text-[10px] font-bold text-center text-neon uppercase">⚡ Hızlı Tükeniyor</div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-1 mb-2">
+                            <i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i>
+                            <span class="text-[10px] text-gray-500 ml-2">(342 Yorum)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 uppercase italic">Gövde & Kapak Logo</h3>
+                        <p class="text-sm text-gray-400 mb-6">Aracınıza prestij katan özel marka ve performans jant göbek logoları.</p>
+                        <a href="https://www.shopier.com/_emrgarage" target="_blank" class="btn-neon w-full py-4 rounded-xl font-black uppercase text-sm flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shield-check"></i> 3D Güvenli Öde
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ürün 6 -->
+                <div class="bg-card rounded-2xl overflow-hidden group border border-white/5 md:glow-border reveal" style="transition-delay: 200ms;">
+                    <div class="relative h-72 sm:h-96 overflow-hidden">
+                        <img src="https://i.hizliresim.com/9hbxy1g.jpeg" alt="[Ayna Süsü]" class="product-img transform group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-1 mb-2">
+                            <i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i>
+                            <span class="text-[10px] text-gray-500 ml-2">(156 Yorum)</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2 uppercase italic">Mirror Flowers</h3>
+                        <p class="text-sm text-gray-400 mb-6">Dikiz aynası için özel tasarlanmış, kutulu premium çiçek aksesuarları.</p>
+                        <a href="https://www.shopier.com/_emrgarage" target="_blank" class="btn-neon w-full py-4 rounded-xl font-black uppercase text-sm flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-shield-check"></i> 3D Güvenli Öde
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Neden Biz? (Yeni Eklenen İkna Bölümü) -->
+    <section class="py-16 bg-card">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div class="flex flex-col items-center text-center reveal">
+                <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 border border-neon/30">
+                    <i class="ph-bold ph-truck text-3xl text-neon"></i>
+                </div>
+                <h4 class="font-bold uppercase text-xs mb-2 tracking-widest">Hızlı Teslimat</h4>
+                <p class="text-[11px] text-gray-400">Hafta içi saat 16:00'ya kadar verilen siparişler aynı gün kargoda.</p>
+            </div>
+            <div class="flex flex-col items-center text-center reveal" style="transition-delay: 100ms;">
+                <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 border border-neon/30">
+                    <i class="ph-bold ph-arrows-counter-clockwise text-3xl text-neon"></i>
+                </div>
+                <h4 class="font-bold uppercase text-xs mb-2 tracking-widest">Kolay İade</h4>
+                <p class="text-[11px] text-gray-400">Ürünü beğenmediniz mi? 14 gün içinde koşulsuz iade hakkı.</p>
+            </div>
+            <div class="flex flex-col items-center text-center reveal" style="transition-delay: 200ms;">
+                <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 border border-neon/30">
+                    <i class="ph-bold ph-chat-centered-text text-3xl text-neon"></i>
+                </div>
+                <h4 class="font-bold uppercase text-xs mb-2 tracking-widest">7/24 Destek</h4>
+                <p class="text-[11px] text-gray-400">WhatsApp üzerinden dilediğiniz zaman bize ulaşabilirsiniz.</p>
+            </div>
+            <div class="flex flex-col items-center text-center reveal" style="transition-delay: 300ms;">
+                <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mb-4 border border-neon/30">
+                    <i class="ph-bold ph-shield-checkered text-3xl text-neon"></i>
+                </div>
+                <h4 class="font-bold uppercase text-xs mb-2 tracking-widest">%100 Güven</h4>
+                <p class="text-[11px] text-gray-400">Ödemeleriniz Shopier altyapısı ve 3D Secure ile korunur.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Müşteri Yorumları (Yeni Eklenen Sosyal Kanıt) -->
+    <section id="yorumlar" class="py-20 bg-dark overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-black uppercase text-center mb-12 italic">Müşteri <span class="text-neon">Deneyimleri</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Yorum 1 -->
+                <div class="bg-white/5 p-8 rounded-2xl border border-white/10 reveal">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i>
+                    </div>
+                    <p class="text-sm text-gray-300 italic mb-6">"Döşeme temizleyiciyi aldım, sonuç inanılmaz. Kargo çok hızlıydı, paketleme harikaydı. EMR Garaj ekibine teşekkürler!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-neon rounded-full flex items-center justify-center font-bold">M</div>
+                        <div>
+                            <span class="block text-xs font-bold uppercase">Murat Y.</span>
+                            <span class="text-[10px] text-gray-500 uppercase">Doğrulanmış Müşteri</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Yorum 2 -->
+                <div class="bg-white/5 p-8 rounded-2xl border border-white/10 reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i>
+                    </div>
+                    <p class="text-sm text-gray-300 italic mb-6">"Ayna süsü ve anahtarlık sipariş ettim. Ürünler fotolardan daha kaliteli duruyor. Shopier ile ödeme yapmak güven verici."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-neon rounded-full flex items-center justify-center font-bold">S</div>
+                        <div>
+                            <span class="block text-xs font-bold uppercase">Selin K.</span>
+                            <span class="text-[10px] text-gray-500 uppercase">Doğrulanmış Müşteri</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Yorum 3 -->
+                <div class="bg-white/5 p-8 rounded-2xl border border-white/10 reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i><i class="ph-fill ph-star star-active"></i>
+                    </div>
+                    <p class="text-sm text-gray-300 italic mb-6">"Instagram'da görüp aldım. Jant logoları tam istediğim gibi oldu. Araca ayrı bir hava kattı. Kesinlikle tavsiye ederim."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-neon rounded-full flex items-center justify-center font-bold">A</div>
+                        <div>
+                            <span class="block text-xs font-bold uppercase">Ahmet T.</span>
+                            <span class="text-[10px] text-gray-500 uppercase">Doğrulanmış Müşteri</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="py-20 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-black uppercase text-center mb-12 italic">Bizi <span class="text-neon">Takip Edin</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <div class="aspect-square overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(this)">
+                    <img src="https://i.hizliresim.com/etpj9bc.jpeg" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Detay 1">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(this)">
+                    <img src="https://i.hizliresim.com/3ncn84v.jpeg" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Detay 2">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(this)">
+                    <img src="https://i.hizliresim.com/dgmt2ey.jpeg" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Detay 3">
+                </div>
+                <div class="aspect-square overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(this)">
+                    <img src="https://i.hizliresim.com/9hbxy1g.jpeg" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Detay 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt CTA -->
+    <section class="py-24 relative bg-cta-pattern bg-cover bg-center">
+        <div class="absolute inset-0 bg-dark/95"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10 text-center reveal">
+            <h2 class="text-4xl md:text-6xl font-black uppercase mb-6">Alışverişini <span class="text-neon italic">Güvenle</span> Yap</h2>
+            <p class="text-sm md:text-lg text-gray-400 mb-10 uppercase tracking-[0.2em]">Shopier 3D Secure Sistemi ile Tüm Kartlar Geçerlidir</p>
+            <a href="https://www.shopier.com/_emrgarage" target="_blank" class="inline-flex items-center gap-4 btn-neon px-12 py-5 rounded-2xl font-black text-xl uppercase tracking-widest transition-all hover:scale-105">
+                <i class="ph-fill ph-shield-check text-2xl"></i> Mağazayı Keşfet
+            </a>
+        </div>
+    </section>
+
+    <!-- İletişim & Adres -->
+    <section class="py-16 bg-card border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <h4 class="text-neon font-bold uppercase tracking-widest mb-4">Adres Bilgilerimiz</h4>
+                <p class="text-gray-400 leading-relaxed italic text-sm">
+                    Güzelyalı Mahallesi,<br>
+                    Sahil Yolu Caddesi No:12<br>
+                    Pendik / İstanbul
+                </p>
+            </div>
+            <div>
+                <h4 class="text-neon font-bold uppercase tracking-widest mb-4">İletişim</h4>
+                <p class="text-gray-400 italic text-sm">E-posta: emrgarage@gmail.com</p>
+                <p class="text-gray-400 italic text-sm">WhatsApp: +90 530 136 27 03</p>
+            </div>
+            <div>
+                <h4 class="text-neon font-bold uppercase tracking-widest mb-4">Çalışma Saatleri</h4>
+                <p class="text-gray-400 italic text-sm">Hafta İçi: 09:00 - 20:00</p>
+                <p class="text-gray-400 italic text-sm">Cumartesi: 10:00 - 18:00</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark pt-16 pb-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="text-3xl font-black uppercase italic mb-8">
+                <span class="text-neon glow-text">EMR</span> GARAJ
+            </div>
+            <div class="flex justify-center space-x-8 mb-10">
+                <a href="https://www.instagram.com/_emrgarage" target="_blank" class="text-3xl text-gray-500 hover:text-neon transition-all hover:-translate-y-1"><i class="ph-fill ph-instagram-logo"></i></a>
+                <a href="https://wa.me/905301362703" target="_blank" class="text-3xl text-gray-500 hover:text-neon transition-all hover:-translate-y-1"><i class="ph-fill ph-whatsapp-logo"></i></a>
+            </div>
+            <p class="text-[10px] text-gray-600 uppercase tracking-widest">&copy; 2026 EMR GARAJ. SHOPİER GÜVENCESİYLE 3D SECURE ÖDEME NOKTASI.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox-overlay" class="fixed inset-0 z-[100] bg-black/95 items-center justify-center p-4" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl" alt="Lightbox">
+        <button class="absolute top-6 right-6 text-white text-4xl"><i class="ph ph-x"></i></button>
+    </div>
+
+    <!-- Scriptler -->
+    <script>
+        // Mobil Menü
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            menuBtn.querySelector('i').classList.toggle('ph-list');
+            menuBtn.querySelector('i').classList.toggle('ph-x');
+        });
+
+        // Intersection Observer for Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Lightbox
+        const lightboxOverlay = document.getElementById('lightbox-overlay');
+        const lightboxImg = document.getElementById('lightbox-img');
+        function openLightbox(element) {
+            lightboxImg.src = element.querySelector('img').src;
+            lightboxOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            lightboxOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+</body>
+</html>
